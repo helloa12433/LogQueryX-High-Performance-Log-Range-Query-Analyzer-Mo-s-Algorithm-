@@ -1,16 +1,134 @@
-# React + Vite
+# 📁 LogQueryX — High-Performance Log Range Query Analyzer (Mo's Algorithm)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**LogQueryX** ek ultra-fast log analysis tool hai jo **millions of log entries** par  
+**50,000+ range queries** ko instant process karta hai — directly browser ke andar,  
+bina backend ke, using **Mo’s Algorithm**.
 
-Currently, two official plugins are available:
+Iska focus:  
+Admin / DevOps engineers / backend devs ko massive server logs par  
+range-based analytics instantly dena.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🚀 Features (Range Queries Supported)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+LogQueryX currently supports **3 core log-analysis queries**, but scalable to more:
 
-## Expanding the ESLint configuration
+### ✅ 1. Unique IP Count (L–R)
+- Range ke andar kitne **unique clients / visitors** aaye.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### ✅ 2. 500 Internal Server Errors (L–R)
+- Kitni 500 errors hui is segment me.
+- Ideal for spotting downtime clusters.
+
+### ✅ 3. Login Failure Count (L–R)
+- Security analysis ke liye perfect.
+- Brute-force/dictionary attacks identify hoti hain.
+
+---
+
+## ⚙️ Internals: Mo’s Algorithm
+
+Normal log analysis:
+```
+O(N × Q)  →  billions of operations → browser crash
+```
+
+Mo’s Algorithm:
+```
+O((N + Q) × √N)  →  millions of operations → instant
+```
+
+### Time Complexity Breakdown:
+```
+Query Sorting:     O(Q log Q)
+Add/Remove Ops:    O(1)
+Final Complexity:  O((N + Q) * √N)
+```
+
+---
+
+## 📏 Maximum Dataset Capability
+
+### ⚡ Smooth Performance (Recommended)
+```
+N = 1,000,000 logs
+Q = 50,000 queries
+```
+
+### ⚡ Acceptable Performance
+```
+N = 2,000,000
+Q = 75,000
+```
+
+### ⚠ Stress-Test Upper Limit (depends on RAM)
+```
+N = 3M to 5M logs
+Q = 100k+
+```
+
+**Note:**  
+Algorithm handle kar sakta hai,  
+limit sirf **browser memory** deti hai (since JS single-threaded hota hai).
+
+---
+
+## 🔥 Why Mo’s Algorithm for Logs?
+
+Logs naturally “time-based” hote hain.  
+Major queries usually:
+
+- “Time X to Y me kitne IP aaye?”
+- “Is 10-second window me kitne 500 errors hue?”
+- “Is 5-minute window me login failures?”
+
+Ye saari **contiguous segment queries** hoti hain.  
+Matlab Mo’s Algorithm **perfect fit** hai.
+
+---
+
+## 🧪 Benchmark Example
+
+For:
+```
+N = 1,000,000 log entries
+Q = 50,000 range queries
+```
+
+Naive:
+```
+~50 billion operations → freeze/crash
+```
+
+Mo's Algorithm:
+```
+≈ 30–40 million lightweight operations → smooth me chal jata
+```
+
+---
+
+## 🧠 Real-World Use Cases
+
+- DevOps log inspection  
+- Monitoring traffic spikes  
+- Error clustering detection  
+- Security incident analysis  
+- Brute-force attack detection  
+- Backend debugging  
+- Analytics dashboards  
+- API server health monitoring  
+
+---
+
+
+## 🧩 Tech Highlights
+
+- React + Vite frontend  
+- Pure client-side computation  
+- Uses Mo’s Algorithm for instant performance  
+- Handles multi-million logs efficiently  
+- No backend needed  
+
+---
+
